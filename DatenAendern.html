@@ -203,7 +203,9 @@ function parseICS(text){
       dtstart: prop('DTSTART'),
       dtend: prop('DTEND'),
       location: unesc(prop('LOCATION')),
-      description: unesc(prop('DESCRIPTION'))
+      description: unesc(prop('DESCRIPTION')),
+      // Wiederkehrende Termine (RRULE, z. B. Samstags-Blocker) unverändert durchreichen – dieser Editor kennt kein RRULE
+      raw: /^RRULE[;:]/mi.test(body) ? m[0].split(/\r?\n/).filter(l=>!/^DESCRIPTION[;:]/i.test(l)).join('\r\n')+'\r\n' : ''
     });
   }
   // normalize header to end with a single newline
@@ -231,6 +233,7 @@ function fmtGerman(dt){
 
 // ---------- ICS Serialisierung ----------
 function serializeEvent(e){
+  if(e.raw) return e.raw;
   const L=['BEGIN:VEVENT'];
   L.push('UID:'+(e.uid||('ev-'+Date.now()+'@campus-kalender')));
   L.push('SUMMARY:'+esc(e.summary||''));
@@ -307,7 +310,8 @@ function render(){
     const btn=document.createElement('button');
     btn.className='btn-del'; btn.textContent='Löschen';
     btn.onclick=()=>deleteEvent(e.uid);
-    div.appendChild(btn);
+    if(e.raw){ div.querySelector('.meta').textContent='Wiederkehrend (dauerhaft belegt) – nur direkt in calendar.ics änderbar'; }
+    else div.appendChild(btn);
     box.appendChild(div);
   });
 }
