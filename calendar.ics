@@ -7,12 +7,6 @@ X-WR-CALNAME:Campus Vermietungen
 X-WR-TIMEZONE:Europe/Berlin
 X-WR-CALDESC:Belegungskalender für Räume des Campus
 BEGIN:VEVENT
-UID:blocker-samstage-20270206@campus-kalender
-SUMMARY:Belegt
-DTSTART:
-DTEND:
-END:VEVENT
-BEGIN:VEVENT
 UID:ev-001@campus-kalender
 SUMMARY:Vermietet
 DTSTART:20260704T080000
